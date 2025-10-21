@@ -259,7 +259,8 @@ void bindMount(const boost::filesystem::path &from,
                LogLevel::DEBUG);
 
     unsigned long flagsForBindMount = MS_BIND | MS_REC;
-    unsigned long flagsForRemount = MS_REMOUNT | MS_BIND | MS_NOSUID | MS_REC | flags;
+    unsigned long flagsForRemount =
+        MS_REMOUNT | MS_BIND | MS_NOSUID | MS_REC | flags;
     unsigned long flagsForPropagationRemount = MS_PRIVATE | MS_REC;
 
     // bind mount
