@@ -26,17 +26,15 @@ if(BUILD_SHARED_LIBS)
       INSTALL_COMMAND true)
   endif(${ENABLE_UNIT_TESTS})
 else()
-  if(ENABLE_UNIT_TESTS)
-    ExternalProject_Add(libboost
-      URL https://archives.boost.io/release/${BOOST_VERSION}/source/boost_${BOOST_VERSION_INFILE}.tar.bz2
-      BUILD_IN_SOURCE 1
-      CONFIGURE_COMMAND ./bootstrap.sh --prefix=${BOOST_PREFIX}
-      BUILD_COMMAND ./b2 install --with-regex --with-filesystem link=static
-      INSTALL_COMMAND true)
-  
-    set(LIBBOOST_FILESYSTEM ${BOOST_PREFIX}/lib/libboost_filesystem.a CACHE INTERNAL "libboost filesystem")
-    set(LIBBOOST_REGEX ${BOOST_PREFIX}/lib/libboost_regex.a CACHE INTERNAL "libboost regex")
-  endif(${ENABLE_UNIT_TESTS})
+  ExternalProject_Add(libboost
+    URL https://archives.boost.io/release/${BOOST_VERSION}/source/boost_${BOOST_VERSION_INFILE}.tar.bz2
+    BUILD_IN_SOURCE 1
+    CONFIGURE_COMMAND ./bootstrap.sh --prefix=${BOOST_PREFIX}
+    BUILD_COMMAND ./b2 install --with-regex --with-filesystem link=static
+    INSTALL_COMMAND true)
+
+  set(LIBBOOST_FILESYSTEM ${BOOST_PREFIX}/lib/libboost_filesystem.a CACHE INTERNAL "libboost filesystem")
+  set(LIBBOOST_REGEX ${BOOST_PREFIX}/lib/libboost_regex.a CACHE INTERNAL "libboost regex")
 endif(BUILD_SHARED_LIBS)
 
 set(LIBBOOST_INCLUDE_DIR ${CMAKE_CURRENT_BINARY_DIR}/libboost/include PARENT_SCOPE)
