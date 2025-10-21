@@ -8,6 +8,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(googletest)
 
 include(add_unit_test)
+
 set(ADDITIONAL_LINK_LIBS "libsarus_testaux")
 
 add_unit_test("NonRoot" CLIArguments "${ADDITIONAL_LINK_LIBS}")

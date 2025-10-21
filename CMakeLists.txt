@@ -3,7 +3,7 @@ project("libsarus")
 
 # Set CMake variables
 enable_testing()
-set(CMAKE_VERBOSE_MAKEFILE OFF)
+set(CMAKE_VERBOSE_MAKEFILE ON)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_SOURCE_DIR}/cmake/modules)
 set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
 ### Required for gcov (e.g., 'example.gcno' instead of 'example.cpp.gcno')
