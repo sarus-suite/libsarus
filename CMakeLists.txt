@@ -20,6 +20,20 @@ endif(NOT BUILD_SHARED_LIBS)
 
 # Define CMake variables
 option(ENABLE_UNIT_TESTS "Build unit tests." TRUE)
+option(ENABLE_DEP_BUILD  "Build dependencies." TRUE)
+
+# Sanity check
+if(BUILD_SHARED_LIBS)
+  if(NOT ENABLE_DEP_BUILD)
+    message(FATAL_ERROR "Disabling dependency build is unsupported for a shared libsarus.")
+  endif(NOT ENABLE_DEP_BUILD)
+endif(BUILD_SHARED_LIBS)
+
+if(ENABLE_UNIT_TESTS)
+  if(NOT ENABLE_DEP_BUILD)
+    message(FATAL_ERROR "Disabling dependency build is unsupported when unit tests are enabled.")
+  endif(NOT ENABLE_DEP_BUILD)
+endif(ENABLE_UNIT_TESTS)
 
 # Set C++ standard
 set(CMAKE_CXX_STANDARD 20)

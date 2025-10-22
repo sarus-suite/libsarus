@@ -1,0 +1,3 @@
+This is the pre-configured copy of libboost headers (v1.82) for the sake of the
+build performance in case of no dependency build, produced in the directory
+'boost' by the commands './bootstrap.sh && ./b2 headers'.
