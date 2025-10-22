@@ -28,7 +28,8 @@ Run `ci/check_devhost.sh` to check build requirements.
 
  - To build `libsarus` with a release mode setting, modify `BUILD_TYPE` in `./build.sh` to `Release`. (default: `Debug`)
  - To disable unit tests, add `-DENABLE_UNIT_TESTS=FALSE` to CMake options in `./build.sh`. (default: `TRUE`)
- - To build `libsarus` as a shared library, add `-DBUILD_SHARED_LIBS=TRUE` to CMake options in `./build.sh`. (default: `FALSE`) **Caveat: this will create a runtime dependency to Boost 1.85 (`filesystem` and `regex`).**
+ - To build `libsarus` as a shared library, add `-DBUILD_SHARED_LIBS=TRUE` to CMake options in `./build.sh`. (default: `FALSE`) **Caveat: this will create a runtime dependency to Boost 1.82 (`filesystem` and `regex`).**
+ - To disable the dependency building (e.g., libboost), add `-DENABLE_DEP_BUILD=FALSE` to CMake options in `./build.sh`. (default: `TRUE`) **Caveat: this will create a link-time dependency to Boost 1.82 (`filesystem` and `regex`).**
 
 ## Test
 
